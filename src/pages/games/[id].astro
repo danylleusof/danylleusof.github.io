@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const games = await getCollection('games');
+  return games.map((game) => ({
+    params: { id: game.id },
+    props: { game },
+  }));
+}
+
+const { game } = Astro.props;
+const { Content } = await render(game);
+---
+<BaseLayout title={game.data.title}>
+  <a href="/#projects" class="text-sm text-emerald-400 hover:underline">&larr; Back to Projects</a>
+  <header class="mt-6 mb-10">
+    <h1 class="text-4xl font-extrabold">{game.data.title}</h1>
+    <p class="text-slate-400 mt-2">Role: <strong class="text-slate-200">{game.data.role}</strong> &bull; Stack: {game.data.engine}</p>
+    <div class="flex gap-4 mt-4">
+      {game.data.repoUrl && <a href={game.data.repoUrl} class="px-4 py-2 bg-slate-800 rounded-lg text-sm hover:bg-slate-700">GitHub Repo</a>}
+      {game.data.playUrl && <a href={game.data.playUrl} class="px-4 py-2 bg-emerald-600 rounded-lg text-sm font-semibold hover:bg-emerald-500">Play Build</a>}
+    </div>
+  </header>
+
+  <article class="prose prose-invert prose-emerald max-w-none prose-pre:bg-slate-900 prose-pre:border prose-pre:border-slate-800">
+    <Content />
+  </article>
+</BaseLayout>

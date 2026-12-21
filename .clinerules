@@ -1,0 +1,26 @@
+# Project Rules: Astro + Tailwind CSS v4 Game Dev Portfolio
+
+## Tech Stack & Architecture
+- **Framework:** Astro (static output) with strict TypeScript.
+- **Styling:** Tailwind CSS v4 via `@tailwindcss/vite` (entry point: `src/styles/global.css` using `@import "tailwindcss";`).
+- **Hosting:** GitHub Pages (configured with `site` and `base` in `astro.config.mjs`).
+- **Content:** Astro Content Layer API defined in `src/content.config.ts` using the `glob` loader (`src/content/games/*.md`).
+
+## Strict Tailwind v4 Rules
+- **NEVER** create a `tailwind.config.js`, `tailwind.config.mjs`, or `tailwind.config.ts` file.
+- **NEVER** install `@astrojs/tailwind` (use `@tailwindcss/vite` only).
+- Put custom themes, fonts, and plugins inside `src/styles/global.css` using `@theme { ... }` or `@plugin "..."`.
+- Ensure every layout or standalone page imports `../styles/global.css`.
+
+## Astro & Content Collection Conventions
+- Use `game.id` (not `game.slug`) and `render(game)` imported from `'astro:content'` (not `game.render()`).
+- Keep all shared page wrappers inside `src/layouts/BaseLayout.astro`.
+- Extract reusable UI pieces (such as project cards, skill badges, or media embeds) into `src/components/*.astro`.
+- Ship zero client-side JavaScript unless strictly required for an interactive widget.
+
+## GitHub Pages Path Safety
+- Account for `import.meta.env.BASE_URL` on internal navigation links and local `/public` assets (GIFs, screenshots, thumbnails) so paths do not 404 when deployed under a repository subpath.
+
+## Verification & Workflow
+- Run `npx astro sync` after creating or modifying `src/content.config.ts`.
+- Run `npm run build` before finishing major changes to verify there are no Astro, TypeScript, or broken asset errors.

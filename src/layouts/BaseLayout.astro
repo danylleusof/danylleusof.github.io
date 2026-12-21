@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+const { title } = Astro.props;
+---
+<html lang="en" class="bg-slate-950 text-slate-100 scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+  </head>
+  <body class="max-w-5xl mx-auto px-6 py-8 font-sans antialiased">
+    <nav class="flex justify-between items-center pb-12 border-b border-slate-800">
+      <a href="/" class="font-bold text-xl tracking-tight text-emerald-400">YourName.dev</a>
+      <div class="space-x-6 text-sm text-slate-300">
+        <a href="/#projects" class="hover:text-white">Projects</a>
+        <a href="/#skills" class="hover:text-white">Skills</a>
+        <a href="/#contact" class="hover:text-white">Contact</a>
+      </div>
+    </nav>
+    <main class="py-12">
+      <slot />
+    </main>
+  </body>
+</html>

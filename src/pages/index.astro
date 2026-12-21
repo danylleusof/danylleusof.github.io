@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const games = await getCollection('games');
+---
+<BaseLayout title="Game Programmer Portfolio">
+  <section class="mb-20">
+    <h1 class="text-4xl sm:text-5xl font-extrabold mb-4">Gameplay & Engine Programmer</h1>
+    <p class="text-slate-400 text-lg max-w-2xl">
+      Building responsive gameplay systems, custom rendering pipelines, and networked backends in C++, C#, and Unity.
+    </p>
+  </section>
+
+  <section id="projects" class="mb-20">
+    <h2 class="text-2xl font-bold mb-6">Featured Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      {games.map((game) => (
+        <a href={`/games/${game.id}`} class="group block bg-slate-900 border border-slate-800 rounded-xl overflow-hidden hover:border-emerald-500 transition">
+          <img src={game.data.previewGif} alt={game.data.title} class="w-full h-52 object-cover" />
+          <div class="p-6">
+            <span class="text-xs font-mono uppercase text-emerald-400">{game.data.engine}</span>
+            <h3 class="text-xl font-bold mt-1 group-hover:text-emerald-300">{game.data.title}</h3>
+            <p class="text-slate-400 text-sm mt-2">{game.data.tagline}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
